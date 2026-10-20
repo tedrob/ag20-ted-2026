@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class ToastService {
 
-  constructor() { 
+  constructor() {
     this.createToastContainer();
   }
 
@@ -26,7 +26,7 @@ export class ToastService {
     toast.classList.add('alert', alertClass, 'shadow-lg');
     toast.innerHTML = `
       <span>${message}</span>
-      <button class="ml-4 btn btn-sm btn-ghosr">x</button>
+      <button class="ml-4 btn btn-sm btn-ghost">x</button>
     `
 
     toast.querySelector('button')?.addEventListener('click', () => {
@@ -45,7 +45,7 @@ export class ToastService {
   success(message: string, duration?: number) {
     this.createToastElement(message, 'alert-success', duration);
   }
-  
+
   error(message: string, duration?: number) {
     this.createToastElement(message, 'alert-error', duration);
   }

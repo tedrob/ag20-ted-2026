@@ -24,6 +24,7 @@ export class Nav {
         this.creds = {};
       },
       error: (error) => {
+        //alert(error);
         this.toast.error(error.error);
       },
     });
@@ -32,6 +33,6 @@ export class Nav {
   logout() {
     this.accountService.logout();
     this.router.navigateByUrl('/');
-    this.loggedIn.set(false);
+    //this.loggedIn.set(false);
   }
 }
