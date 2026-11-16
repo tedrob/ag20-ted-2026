@@ -1,5 +1,13 @@
 <app-nav />
 
+<ul class="list">
+  @for (member of members(); track member.id) {
+    <li class="list-row items-center">
+      <img src="/user.png" alt="user avatar" class="size-12 rounded-box">
+      {{member.id}} - {{member.displayName}}></li>
+  }
+</ul>
+
 <div
   [class.mt-24]="router.url !== '/'"
   [class.container]="router.url !== '/'"
