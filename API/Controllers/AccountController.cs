@@ -1,4 +1,3 @@
-using System;
 using System.Security.Cryptography;
 using System.Text;
 using API.Data;
@@ -16,7 +15,7 @@ public class AccountController(AppDbContext context, ITokenService tokenService)
     [HttpPost("register")] // api.account/register
     public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
     {
-        if (await EmailExist(registerDto.Email)) return BadRequest("Email taken");
+        if (await EmailExists(registerDto.Email)) return BadRequest("Email taken");
 
         using var hmac = new HMACSHA512();
 
@@ -53,7 +52,7 @@ public class AccountController(AppDbContext context, ITokenService tokenService)
         return user.ToDto(tokenService);
     }
 
-    private async Task<bool> EmailExist(string email)
+    private async Task<bool> EmailExists(string email)
     {
         return await context.Users.AnyAsync(x => x.Email.ToLower() == email.ToLower());
     }
