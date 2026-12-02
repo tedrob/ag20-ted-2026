@@ -23,8 +23,8 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/build": "^20.3.43",
-    "@angular/cli": "^20.3.43",
+    "@angular/build": "^21.2.31",
+    "@angular/cli": "^21.2.31",
     "@angular/compiler-cli": "^21.2.0",
     "daisyui": "^5.8.3",
     "jsdom": "^28.0.0",
